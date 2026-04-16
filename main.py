@@ -34,3 +34,12 @@ def cadastrar_peca():
     aprovada = len(erros) == 0
     pecas.append({"id": id_p, "aprovada": aprovada, "motivo": ", ".join(erros)})
     print("Processado!")
+
+    caixas = 0
+def atualizar_caixas():
+    global caixas
+    aprovadas = [p for p in pecas if p['aprovada']]
+    caixas = len(aprovadas) // 10
+    if len(aprovadas) % 10 > 0:
+        return caixas + 1
+    return caixas
