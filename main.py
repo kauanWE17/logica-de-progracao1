@@ -14,3 +14,23 @@ def menu():
 
 if __name__ == "__main__":
     menu()
+
+import os
+
+pecas = []
+
+def cadastrar_peca():
+    print("--- Cadastro de Peça ---")
+    id_p = input("ID: ")
+    peso = float(input("Peso (g): "))
+    cor = input("Cor: ").lower()
+    comp = float(input("Comprimento (cm): "))
+    
+    erros = []
+    if not (95 <= peso <= 105): erros.append(f"Peso fora ({peso}g)")
+    if cor not in ['azul', 'verde']: erros.append(f"Cor inválida ({cor})")
+    if not (10 <= comp <= 20): erros.append(f"Comp. fora ({comp}cm)")
+    
+    aprovada = len(erros) == 0
+    pecas.append({"id": id_p, "aprovada": aprovada, "motivo": ", ".join(erros)})
+    print("Processado!")
